@@ -1,0 +1,23 @@
+# Self-hosting: `docker compose up -d`, then open http://localhost:8080.
+# Settings (all optional) go in a .env file next to this one; see .env.example.
+name: bracketboard
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${PORT:-8080}:8000"
+    volumes:
+      - data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  data:

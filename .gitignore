@@ -1,0 +1,19 @@
+.env
+node_modules/
+dist/
+__pycache__/
+.venv/
+.data/
+*.db
+.pytest_cache/
+.ruff_cache/
+test-results/
+playwright-report/
+auto-imports.d.ts
+components.d.ts
+
+# Local, machine-specific settings (see the README)
+local.mk
+compose.override.yaml
+compose.dev.override.yaml
+CLAUDE.local.md

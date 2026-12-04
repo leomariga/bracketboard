@@ -1,0 +1,39 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "fmt": "prettier --write .",
+    "gen:api": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "@iconify/vue": "^5.0.5",
+    "@nuxt/ui": "^4.13.1",
+    "@panzoom/panzoom": "^4.6.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "dompurify": "^3.5.1",
+    "html-to-image": "^1.11.13",
+    "marked": "^18.4.0",
+    "openapi-fetch": "^0.17.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.163",
+    "@iconify/utils": "^3.1.7",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/tsconfig": "^0.9.1",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

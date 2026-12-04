@@ -1,0 +1,34 @@
+# Development with live reload: `make dev`, then open http://localhost:5173.
+# Source folders are bind-mounted; containers run as your user (HOST_UID/HOST_GID, set by
+# the Makefile) so files they create stay yours.
+# Customize locally (e.g. a reverse proxy) in compose.dev.override.yaml, which the
+# Makefile adds when it exists and git ignores.
+name: bracketboard-dev
+
+services:
+  api:
+    build:
+      context: .
+      target: dev
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:////app/backend/.data/dev.db
+    volumes:
+      - ./backend:/app/backend
+    command: sh -c "mkdir -p .data && alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --no-access-log"
+
+  web:
+    build:
+      context: .
+      target: frontend-dev
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${DEV_PORT:-5173}:5173"

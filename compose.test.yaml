@@ -1,0 +1,18 @@
+# End-to-end tests: runs the production image in an isolated network and
+# drives it with Playwright. Used by `make e2e`.
+# Note: the service must not be named after an HSTS-preloaded TLD (e.g. "app", "dev"),
+# or Chromium forces HTTPS when visiting it.
+name: bracketboard-test
+
+services:
+  server:
+    build: .
+    tmpfs:
+      - /data:uid=1000,gid=1000
+    environment:
+      ADMIN_PASSWORD: e2e-admin-password
+
+  e2e:
+    build: ./e2e
+    environment:
+      BASE_URL: http://server:8000
