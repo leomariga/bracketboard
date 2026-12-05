@@ -26,7 +26,36 @@ No accounts. Self-host it with one command.
 
 ## Self-hosting
 
-All you need is [Docker](https://docs.docker.com/get-docker/).
+All you need is [Docker](https://docs.docker.com/get-docker/). Save this as `compose.yaml`
+in an empty folder:
+
+```yaml
+name: bracketboard
+
+services:
+  app:
+    image: ghcr.io/leomariga/bracketboard:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8080:8000"
+    volumes:
+      - data:/data
+
+volumes:
+  data:
+```
+
+Then run `docker compose up -d` and open **http://localhost:8080**. To update:
+`docker compose pull && docker compose up -d`. Images are published for amd64 and arm64
+(e.g. Raspberry Pi).
+
+<details>
+<summary><b>Building from source instead</b></summary>
+
+<br>
 
 ```bash
 git clone https://github.com/leomariga/bracketboard.git
@@ -34,11 +63,14 @@ cd bracketboard
 docker compose up -d
 ```
 
-Open **http://localhost:8080**. To update: `git pull && docker compose up -d --build`.
+To update: `git pull && docker compose up -d --build`.
+
+</details>
 
 ### Configuration
 
-Everything is optional. Copy [`.env.example`](.env.example) to `.env`, then run `docker compose up -d`.
+Everything is optional. Create a `.env` file next to `compose.yaml` (see
+[`.env.example`](.env.example)), then run `docker compose up -d`.
 
 | Variable | Default | Description |
 |---|---|---|

@@ -2,8 +2,9 @@
 
 # ---- Frontend dependencies (shared by the dev server and the production build) ----
 # Runs as the image's "node" user (uid 1000, the usual first user on Linux) so the dev
-# container can write to node_modules.
-FROM node:26-alpine AS frontend-deps
+# container can write to node_modules. The frontend output is static files, so it always
+# builds on the native platform, even when building images for other architectures.
+FROM --platform=$BUILDPLATFORM node:26-alpine AS frontend-deps
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
 WORKDIR /app/frontend
 RUN chown node:node /app/frontend
