@@ -13,7 +13,7 @@ No accounts. Self-host it with one command.
 
 [**Live demo**](https://bracketboard.mariga.dev) · [Self-hosting](#self-hosting) · [Development](#development)
 
-<img src="docs/bracket.png" alt="A bracket in dark mode" width="100%">
+<img src="docs/demo.gif" alt="Creating a bracket, entering scores and advancing the winners to the final" width="100%">
 
 </div>
 
